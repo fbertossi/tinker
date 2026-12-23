@@ -76,6 +76,7 @@ h3{font-size:16px;font-weight:500}
 .stage .name b{display:block;font-size:24px;font-weight:300;letter-spacing:-.02em}
 .stage .turn{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:22px;background:transparent}
 .stage .msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.stage .msg.sin{place-items:start center;padding:14px 24px;font-size:14px;line-height:1.35}
 .panel{padding:22px 16px 40px;display:grid;gap:26px;max-width:720px;width:100%;margin-inline:auto;align-content:start}
 
 .top p{margin-top:8px;color:var(--soft)}
@@ -300,7 +301,7 @@ const good=s=>{ // solo valores conocidos
 const fromHash=()=>{const p=location.hash.slice(1).split('-');if(!Object.hasOwn(W,p[0]))return null;const s={o:p[0],giro:p.includes('girada')};let q=p.slice(1).filter(x=>x!=='girada');for(const k of KEYS)if(k==='pared'||k==='fondo'||W[p[0]].z[k])s[k]=q.shift();return good(s)};
 
 // ---------- dibujo ----------
-const cv=$('cv'),gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
+const cv=$('cv');let gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
 let U,TEX={},want=0;
 const VS=`#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
@@ -379,8 +380,8 @@ const same=c=>KEYS.every(k=>k==='pared'||S[k]===c[k]);
 function ui(){
  const o=W[S.o];
  $('name').replaceChildren(el('b',{},o.n),o.m);
- const[r,g,b]=lin(WALL[S.pared][1]);$('stage').style.color=r*.2+g*.7+b*.1>.22?'#1b1c1e':'#f4f1ea';$('stage').style.background=WALL[S.pared][1];
- $('turn').hidden=!o.gira;$('turn').setAttribute('aria-pressed',!!S.giro);
+ const[r,g,b]=lin(WALL[S.pared][1]);$('stage').style.color=r*.2+g*.7+b*.1>.22?'#1b1c1e':'#f4f1ea';$('stage').style.background=WALL[S.pared][1];if(!gl)$('stage').style.background=WALL[S.pared][1]+' url(c/'+S.o+'.jpg) center 42%/auto 62% no-repeat';
+ $('turn').hidden=!gl||!o.gira;$('turn').setAttribute('aria-pressed',!!S.giro);
  cv.setAttribute('aria-label',o.n+', simulación. '+parts().join(', ')+'. Pared: '+low(WALL[S.pared][0]));
  for(const x of $('works').children)x.setAttribute('aria-pressed',x.dataset.o===S.o);
  $('combos').replaceChildren(...o.c.map((c,i)=>{const q=combo(S.o,i),n=el('i',{'aria-hidden':'true'},...['fondo','lineas','marco'].filter((k,j,L)=>q[k]&&L.findIndex(m=>q[m]===q[k])===j).map(k=>el('u',{style:'background:'+COL[q[k]][1]})));
@@ -413,8 +414,8 @@ function boot(d){
  let s=good(d),g=null;try{g=good(JSON.parse(localStorage.getItem('tinker-colores')))}catch{}
  if(!s&&(s=fromHash())&&g)s.medida=g.medida;s??=g;
  if(s)S=s;$('medida').value=S.medida;
- if(gl)try{setup()}catch(e){console.error(e);$('msg').textContent='Tu navegador no puede mostrar la simulación. Probá abrirla en Chrome o Safari.'}
- else $('msg').textContent='Tu navegador no puede mostrar la simulación. Probá abrirla en Chrome o Safari.';
+ if(gl)try{setup()}catch(e){console.error(e);gl=null}
+ if(!gl){$('msg').textContent='Esta es la foto de la obra. Para probar los colores, abrí la página en Chrome o Safari.';$('msg').classList.add('sin');$('turn').hidden=true}
  ui();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();ro.observe($('stage'))}},{rootMargin:'900px'});io.observe($('stage'));if(fromHash())$('colores').scrollIntoView()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 
