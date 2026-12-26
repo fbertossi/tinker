@@ -63,7 +63,7 @@ h3{font-size:16px;font-weight:500}
 <header class="head in"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" class="ico" viewBox="0 0 186 186" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a9d58"/><stop offset=".38" stop-color="#357639"/><stop offset="1" stop-color="#0f3c18"/></linearGradient><linearGradient id="hc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fffcf4"/><stop offset="1" stop-color="#feebd6"/></linearGradient><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#4c9a50"/><stop offset=".3" stop-color="#2f7a34"/><stop offset="1" stop-color="#256629"/></linearGradient><linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#8a4a0c"/><stop offset=".3" stop-color="#eeb073"/><stop offset=".6" stop-color="#fbd9bb"/><stop offset="1" stop-color="#fbe2cb"/></linearGradient><linearGradient id="hb" y1="0" y2="1" x2="0"><stop offset=".72" stop-color="#fbead4" stop-opacity="0"/><stop offset=".86" stop-color="#fbead4"/></linearGradient><linearGradient id="hm" x1="0" x2="1"><stop offset=".24" stop-color="#000"/><stop offset=".44" stop-color="#fff"/></linearGradient><mask id="hk"><rect x="63" y="60" width="54" height="106" fill="url(#hm)"/></mask><clipPath id="hq"><path d="M63.5 60H116V138A26.25 26.25 0 0 1 63.5 138Z"/></clipPath><clipPath id="hw"><path d="M51.5 29H128.5A21.5 21.5 0 0 1 128.5 72H51.5A21.5 21.5 0 0 1 51.5 29ZM63.5 60H116V138A26.25 26.25 0 0 1 63.5 138Z"/></clipPath><clipPath id="ho"><rect width="186" height="186" rx="42"/></clipPath><filter id="hf" x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="7"/></filter><filter id="hh" filterUnits="userSpaceOnUse" x="20" y="10" width="160" height="170"><feGaussianBlur stdDeviation="1.8"/></filter></defs><g clip-path="url(#ho)"><rect width="186" height="186" fill="url(#hg)"/><path d="M51.5 29H128.5A21.5 21.5 0 0 1 128.5 72H51.5A21.5 21.5 0 0 1 51.5 29ZM63.5 60H116V138A26.25 26.25 0 0 1 63.5 138Z" transform="translate(10 9)" fill="#041206" opacity=".85" filter="url(#hf)"/><path d="M63.5 60H116V138A26.25 26.25 0 0 1 63.5 138Z" fill="url(#hs)"/><g clip-path="url(#hq)"><rect x="98" y="60" width="19" height="106" fill="url(#hr)"/><g mask="url(#hk)"><rect x="63" y="60" width="54" height="106" fill="url(#hb)"/></g><path d="M64.6 74V138A25 25 0 0 0 80 161" fill="none" stroke="#b9e3b0" stroke-width="1.8" opacity=".85"/><rect x="63" y="70" width="17" height="11" fill="#0b2a10" opacity=".55" filter="url(#hh)"/></g><path d="M51.5 29H128.5A21.5 21.5 0 0 1 128.5 72H51.5A21.5 21.5 0 0 1 51.5 29Z" fill="#1c5526"/><g clip-path="url(#hw)"><path d="M89 135V76.5A30 30 0 0 1 119 46.5H133" transform="translate(2.5 4)" fill="none" stroke="#0a1705" stroke-width="27" stroke-linecap="round" filter="url(#hh)"/></g><path d="M51.5 29H128.5C139 29 146 35 149.4 43C146 38.5 141 36 133 36H119A40.5 40.5 0 0 0 78.5 72H51.5A21.5 21.5 0 0 1 51.5 29Z" fill="url(#hc)"/><path d="M89 135V76.5A30 30 0 0 1 119 46.5H133" fill="none" stroke="#7a5524" stroke-width="21.4" stroke-linecap="round" opacity=".75"/><path d="M89 135V76.5A30 30 0 0 1 119 46.5H133" fill="none" stroke="#fff3e4" stroke-width="20" stroke-linecap="round"/></g></svg>Tinker Estudio</span><nav aria-label="Secciones"><a href="#colores">Colores</a><a href="#encargos">Encargos</a><a href="#estudio">Estudio</a></nav></header>
 <div class="intro in"><h1>Relieves hechos para tu pared</h1>
 <div><p>Tinker es un estudio de Venado Tuerto que diseña y talla obras de gran formato en madera, yeso y cemento. Elegís la obra, los colores y la medida, y la hacemos para tu casa o tu proyecto.</p>
-<div class="go"><a class="pill" href="#colores">Elegir colores</a><a class="pill alt" href="#encargos">Cómo encargar</a></div></div></div>
+<div class="go"><a class="pill" href="#colores">Elegir colores</a><a class="pill alt" href="parametric/">Crear un cuadro</a></div></div></div>
 <h2 class="obt in">Obras</h2>
 <div class="wall in" id="wall" role="group" aria-label="Obras"></div>
 </div>
@@ -192,6 +192,22 @@ h3{font-size:16px;font-weight:500}
 .panel{padding-inline:var(--pad)}
 @media(min-width:900px){.app .works{flex-wrap:initial}.stage{height:100vh;height:100dvh;max-height:860px}.panel{padding:56px clamp(28px,4vw,64px) 64px}}
 </style>
+
+<style>
+.crear{background:var(--wall)}
+.crear .in{display:grid;gap:32px}
+.crear .txt{display:grid;gap:16px;align-content:center;justify-items:start}
+.crear p{max-width:46ch}
+.crear figure{margin:0}.crear img{display:block;width:100%;height:auto;border-radius:3px}
+.crear figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+@media(min-width:900px){.crear .in{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}}
+</style>
+<section class="crear sec" id="crear"><div class="in">
+<div class="txt"><h2>Creá tu propio cuadro</h2>
+<p>Elegí la medida, el carácter y los colores, o dibujá el relieve con el dedo. Lo ves en 3D y lo encargás desde ahí.</p>
+<a class="pill" href="parametric/">Empezar a crear</a></div>
+<figure><img src="parametric/ambiente.jpg" width="1100" height="800" alt="Simulación de un cuadro de costillas plegadas, colgado sobre un banco de madera" loading="lazy"><figcaption>Simulación hecha con la herramienta.</figcaption></figure>
+</div></section>
 
 <style>
 .amb{display:grid;gap:34px 24px;margin-top:clamp(28px,4vw,52px)}
