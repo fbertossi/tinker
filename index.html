@@ -884,14 +884,14 @@ body:not(.detail) #room,body:not(.detail) .try{display:none}
 
 .info .mano{font-size:16px;line-height:1.5;color:#5b544a;margin-top:-6px}
 
-/* Marca: la altura de «Tinker» es la del logo (la mayúscula de Arial mide 0,716 del cuerpo) */
+/* Marca: «Tinker» al 78% de la altura del logo y centrado con él; a igual altura parecía más grande */
 .head{--logo:36px}
 .head .brand{gap:calc(var(--logo)*.24)}
-.head .brand img{width:var(--logo);height:var(--logo);align-self:baseline;display:block}
-.marca strong{font-size:calc(var(--logo)/.716);letter-spacing:-.06em}
+.head .brand img{width:var(--logo);height:var(--logo);align-self:baseline;display:block;position:relative;top:calc(var(--logo)*.11)}
+.marca strong{font-size:calc(var(--logo)*.78/.716);letter-spacing:-.06em}
 .marca{gap:8px}
-.head.in{padding-top:12px;min-height:72px}
-@media(max-width:760px){.head{--logo:24px}.head.in{min-height:60px}.marca{gap:5px}}
+.head.in{padding-top:8px;min-height:68px}
+@media(max-width:760px){.head{--logo:27px}.head.in{min-height:60px}.marca{gap:5px}}
 @media(max-width:389px){.head .brand{font-size:0}.marca{gap:0}}
 </style></body>
 </html>
