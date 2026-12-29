@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Tinker Estudio</title>
-<meta name="claude:search" content="Sitio de Tinker Estudio, un taller que hace relieves de gran formato en madera, yeso y cemento. Abre con una grilla de seis obras, tiene un simulador para cambiarles los colores y explica cómo encargar una por WhatsApp. Es la página web y portfolio del estudio.">
-<meta name="description" content="Relieves de gran formato en madera, yeso y cemento, hechos a pedido. Mirá las obras, probá los colores y encargá la tuya.">
+<meta name="claude:search" content="Sitio de Tinker Estudio, un taller que hace relieves de gran formato. Abre con una grilla de seis obras, tiene un simulador para cambiarles los colores y explica cómo encargar una por WhatsApp. Es la página web y portfolio del estudio.">
+<meta name="description" content="Relieves de gran formato, hechos a pedido. Mirá las obras, probá los colores y encargá la tuya.">
 <meta property="og:title" content="Tinker Estudio"><meta property="og:description" content="Relieves hechos a pedido. Elegí la obra y probá los colores."><meta property="og:type" content="website"><meta property="og:url" content="https://tinker.ar/"><meta property="og:image" content="https://tinker.ar/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://tinker.ar/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e2d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#223026" media="(prefers-color-scheme: dark)">
@@ -67,7 +67,7 @@ h3{font-size:16px;font-weight:500}
 <button id="menu" aria-expanded="false" aria-controls="links">Menú ☰</button>
 <nav id="links"><a href="#coleccion">Obras</a><a href="#colores">Colores</a><a href="https://tinker.ar/parametric/">Laboratorio</a><a href="#arquitectos">Arquitectos</a><a href="#estudio">Estudio</a></nav>
 <a href="#encargos">Encargar ↗</a></header>
-<div class="hero"><div><h1>La luz termina<br>la obra.</h1><p>Relieves de gran formato en madera, yeso y cemento.</p>
+<div class="hero"><div><h1>La luz termina<br>la obra.</h1><p>Relieves de gran formato.</p>
 <a href="#coleccion">Ver colección ↓</a></div><a href="?obra=meis" id="heroPic"><img loading="lazy" src="f/meis.jpg" alt="Meis sobre un aparador"><em>Meis　 /　165 × 88 cm</em></a></div>
 <h2 class="obt in" id="coleccion">Obras</h2>
 <div class="wall in" id="wall" role="group" aria-label="Obras"></div>
@@ -76,15 +76,16 @@ h3{font-size:16px;font-weight:500}
 <section id="card" class="in" hidden>
 <a href="./#coleccion">← Volver a obras</a>
 <div class="layout">
-<div><div class="photo"><img id="mainPic" alt="" fetchpriority="high"></div>
-<div id="views"></div><small id="caption"></small></div>
+<div><div class="photo" id="frame" data-view="0"><img id="mainPic" alt="" fetchpriority="high"></div>
+<div id="views"></div><small id="caption" aria-live="polite"></small></div>
+
 <div class="info"><h1 id="titleWork"></h1><p id="material"></p>
 <hr><label>Medida<br><select id="sizeChoice"><option id="original"></option><option value="custom">A medida</option></select></label>
 <input hidden id="custom" maxlength="60" placeholder="Ancho × alto en cm" aria-label="Medida personalizada">
-<div>Combinaciones de color</div><div id="choices"></div>
-<a href="#colores">Personalizar colores ↓</a>
+<div>Color</div><div id="choices"></div>
+
 <a id="ask" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
-<a href="#room">Ver en mi pared ↓</a></div></div>
+<div class="minor"><a href="#room">Ver en mi pared ↓</a><a href="#colores">Personalizar ↓</a></div></div></div>
 </section>
 <section class="escala" id="escala">
 <div class="in"><h2>A escala</h2><p>Las seis en la misma pared, en proporción a su medida real.</p></div>
@@ -229,15 +230,22 @@ h3{font-size:16px;font-weight:500}
 @media(min-width:900px){.crear .in{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}}
 </style>
 <section class="in sec" id="room">
-<h2>En tu pared</h2>
-<p>Elegí una foto frontal de tu pared. Se procesa solo en este dispositivo.</p>
-<input type="file" accept="image/*" id="upload" aria-label="Subir foto">
+<div class="roomhead"><h2>En tu pared</h2><button id="pick">↑　Subir foto</button></div>
+<input type="file" accept="image/*" id="upload" aria-label="Subir foto" hidden>
 <p role="status" id="notice"></p>
-<figure hidden id="example"><img alt="" loading="lazy"><figcaption>Ambiente ilustrativo · Colores originales</figcaption></figure><div id="editor" hidden><canvas id="scene"></canvas>
-<p>Arrastrá la obra para ubicarla. La escala es orientativa.</p>
-<label>Escala <input type="range" id="scale" min="10" max="100" value="42"></label>
-<button class="pill" id="exportRoom">Guardar imagen ↓</button></div>
-<a href="#colores">Volver a colores ↑</a>　<a id="roomContact" href="https://wa.me/5493462412714" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a></section>
+<div id="editor" hidden><canvas id="scene"></canvas>
+<div class="bar"><label>Escala <input type="range" id="scale" min="8" max="95" step="0.1" value="42"></label>
+<button id="exportRoom">Guardar imagen ↓</button></div></div>
+<small id="hint">Subí una foto frontal de tu pared. Se procesa en tu dispositivo.</small>
+<div class="minor"><a href="#colores">Personalizar colores ↑</a><a id="roomContact" href="https://wa.me/5493462412714" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a></div></section>
+
+
+
+
+
+
+
+
 <section class="crear sec" id="crear"><div class="in">
 <div class="txt"><h2>Creá tu propio cuadro</h2>
 <p>Elegí la medida, el carácter y los colores, o dibujá el relieve con el dedo. Lo ves en 3D y lo encargás desde ahí.</p>
@@ -257,10 +265,10 @@ h3{font-size:16px;font-weight:500}
 <section class="sec in">
 <h2>De cerca y en la pared</h2>
 <div class="amb">
-<figure><img src="f/meis.jpg" alt="Meis, relieve de bandas curvas simétricas, sobre un mueble de madera" loading="lazy" style="object-position:50% 20%"><figcaption><b>Meis.</b> Bajorrelieve en madera, 165 × 88 cm</figcaption></figure>
+<figure><img src="f/meis.jpg" alt="Meis, relieve de bandas curvas simétricas, sobre un mueble de madera" loading="lazy" style="object-position:50% 20%"><figcaption><b>Meis.</b> 165 × 88 cm</figcaption></figure>
 <figure><img src="f/detalle.jpg" alt="Detalle de Hueso, con surcos profundos que se abren desde un eje" loading="lazy" style="object-position:50% 40%"><figcaption><b>Hueso, detalle.</b> La luz de costado marca cada corte</figcaption></figure>
-<figure><img src="f/arca.jpg" alt="Arca, relieve vertical con haces de líneas doradas sobre fondo azul" loading="lazy" style="object-position:50% 10%"><figcaption><b>Arca.</b> Madera, pintura acrílica y laca, 175 × 87,5 cm</figcaption></figure>
-<figure><img src="f/fauno.jpg" alt="Fauno, relieve en cemento gris con marco amarillo" loading="lazy" style="object-position:50% 25%"><figcaption><b>Fauno.</b> Madera, cemento y esmalte, 150 × 85 cm</figcaption></figure>
+<figure><img src="f/arca.jpg" alt="Arca, relieve vertical con haces de líneas doradas sobre fondo azul" loading="lazy" style="object-position:50% 10%"><figcaption><b>Arca.</b> 175 × 87,5 cm</figcaption></figure>
+<figure><img src="f/fauno.jpg" alt="Fauno, relieve gris con marco amarillo" loading="lazy" style="object-position:50% 25%"><figcaption><b>Fauno.</b> 150 × 85 cm</figcaption></figure>
 </div>
 <p class="note">Las fotos son de obras reales. Los ambientes son ilustrativos.</p>
 </section>
@@ -314,7 +322,7 @@ h3{font-size:16px;font-weight:500}
 .foot a{color:#f4ecdc}
 </style>
 <section class="est sec" id="estudio"><div class="in">
-<img src="f/cemento.jpg" alt="Detalle de Fauno: el grano del cemento alrededor de una forma ovalada" loading="lazy">
+<img src="f/cemento.jpg" alt="Detalle de Fauno: el grano alrededor de una forma ovalada" loading="lazy">
 <div>
 <h2>El estudio</h2>
 <p>Tinker es el estudio de Federico Bertossi. Cada relieve se diseña y se talla con router CNC en el taller.</p>
@@ -362,7 +370,7 @@ bubbles:{n:'Bubbles',m:'110 × 76,5 cm',tam:[1040,1500],fw:0,z:{fondo:'Reliev
 const KEYS=['fondo','lineas','marco','pared'];
 const combo=(o,i)=>{const c=W[o].c[i];return{o,fondo:c[1],lineas:c[2],marco:c[3],pared:c[4]}};
 let S={...combo('arca',1),giro:0,medida:''},tab='fondo';
-const art=document.createElement('canvas');let showArt=false;const slug=new URLSearchParams(location.search).get('obra');
+const art=document.createElement('canvas');const slug=new URLSearchParams(location.search).get('obra');
 const detail=Object.hasOwn(W,slug)?slug:null;
 if(detail){
  const o=W[detail],room=$('room');
@@ -371,39 +379,49 @@ if(detail){
  document.querySelector('link[rel=canonical]').href='https://tinker.ar/?obra='+detail;
  for(const a of document.querySelectorAll('.head a[href^="#"]'))if(a.hash!=='#colores')a.setAttribute('href','./'+a.hash);
  $('titleWork').textContent=o.n;
- $('material').textContent={arca:'Madera, pintura acrílica y laca',meis:'Bajorrelieve en madera',fauno:'Madera, cemento y esmalte'}[detail]||'Relieve de gran formato';
+ $('material').textContent='Relieve de gran formato';
  $('original').textContent=o.m;
  room.querySelector('h2').textContent=o.n+' en tu espacio';
  $('card').after(room);
- const example=$('example');example.hidden=false;
- example.firstChild.src='f/'+detail+'.jpg';example.firstChild.alt=o.n+' en ambiente';
- document.querySelector('.photo').append(art);art.hidden=true;
- art.setAttribute('aria-label','Simulación de color de '+o.n);
- 
  const main=$('mainPic'),thumbs=$('views');
- const file='f/'+detail+'.jpg';
- const options=[[detail==='meis'?'c/meis-h.jpg':'c/'+detail+'.jpg','Obra'],[detail==='hueso'?'f/detalle.jpg':detail==='fauno'?'f/cemento.jpg':file,'Detalle'],[file,'En ambiente']];
- function show(i){
-  showArt=false;art.hidden=true;main.hidden=false;main.src=options[i][0];main.alt=o.n+' · '+options[i][1];
-  main.className=i===1?'closeup':i===2?'ambient':'';
-  $('caption').textContent=i===2?'Ambiente ilustrativo':options[i][1];
-  Array.from(thumbs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- }
- options.forEach(([src,name],i)=>{
-  const b=document.createElement('button'),pic=new Image();pic.src=src;pic.alt=name;
-  if(i===1)pic.style.transform='scale(2.2)';
-  b.append(pic);b.onclick=()=>show(i);thumbs.append(b)
- });show(0);
+ main.src='c/'+(detail==='meis'?'meis-h':detail)+'.jpg';main.alt=o.n;
+ $('frame').append(art);art.hidden=true;
+ art.setAttribute('aria-label','Simulación de color de '+o.n);
+ ['Frente','Detalle','Perspectiva'].forEach((name,i)=>{
+  const b=document.createElement('button'),img=new Image();
+  img.src=main.src;img.alt=name;b.append(img,document.createElement('canvas'));thumbs.append(b);
+  b.onclick=()=>{$('frame').dataset.view=i;Array.from(thumbs.children).forEach((x,j)=>x.setAttribute('aria-pressed',i===j));
+  $('caption').textContent=i===2?'Perspectiva simulada':'Simulación de color y luz sobre la obra'};
+ });thumbs.firstChild.click();
+ main.onload=()=>{if(!gl){art.width=main.naturalWidth;art.height=main.naturalHeight;art.getContext('2d').drawImage(main,0,0);refreshViews();compose()}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  $('sizeChoice').onchange=()=>{const custom=$('sizeChoice').value==='custom';$('custom').hidden=!custom;if(custom)$('custom').focus();else $('custom').value='';$('custom').oninput()};
- $('custom').oninput=()=>{$('medida').value=$('custom').value;$('medida').oninput({target:$('medida')})};
- $('medida').addEventListener('input',()=>{$('custom').value=$('medida').value;$('custom').hidden=!$('medida').value;$('sizeChoice').selectedIndex=$('medida').value?1:0});
+ $('custom').oninput=()=>{$('medida').value=$('custom').value;$('medida').oninput({target:$('medida')});compose()};
+ $('medida').addEventListener('input',()=>{$('custom').value=$('medida').value;$('custom').hidden=!$('medida').value;$('sizeChoice').selectedIndex=$('medida').value?1:0;compose()});
 }
 function syncCard(){
  const o=W[S.o];
  $('choices').replaceChildren(...o.c.map(([name],i)=>{
   const q=combo(S.o,i),b=document.createElement('button');
   b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',same(q));
-  b.style.background=COL[q.fondo][1];
+  b.style.background=COL[q.fondo][1];;b.style.order=({crudo:0,blanco:0,arena:1,terracota:2,verde:3,negro:6})[q.fondo]??4;
   b.disabled=!gl;b.onclick=()=>{S={...S,...q};go()};
   return b
  }))
@@ -562,26 +580,68 @@ $('links').onclick=()=> $('menu').setAttribute('aria-expanded','false');
 
 
 
-function compose(){
- if(!roomPhoto)return;
- const w=scene.width,h=scene.height,a=Math.min(w,h*art.width/art.height)*$('scale').value/100,b=a*art.height/art.width;
- ctx.drawImage(roomPhoto,0,0,w,h);
- ctx.save();ctx.shadowColor='#180f0988';ctx.shadowBlur=w*.009;ctx.shadowOffsetY=w*.006;
- ctx.drawImage(art,Math.max(0,Math.min(w-a,px*w-a/2)),Math.max(0,Math.min(h-b,py*h-b/2)),a,b);ctx.restore()
+function refreshViews(){
+ if(!detail)return;
+ $('mainPic').hidden=true;art.hidden=false;
+ for(const canvas of $('views').querySelectorAll('canvas')){
+  canvas.previousElementSibling.hidden=true;
+  canvas.width=480;canvas.height=Math.round(480*art.height/art.width);
+  canvas.getContext('2d').drawImage(art,0,0,canvas.width,canvas.height)
+ }
 }
+
+$('pick').onclick=()=>$('upload').click();
+function compose(guides=true){
+ if(!roomPhoto||!art.width)return;
+ const w=scene.width,h=scene.height,limit=Math.min(w,h*art.width/art.height);
+ const a=limit*Number($('scale').value)/100,b=a*art.height/art.width;
+ const x=Math.max(0,Math.min(w-a,px*w-a/2)),y=Math.max(0,Math.min(h-b,py*h-b/2));
+ ctx.drawImage(roomPhoto,0,0,w,h);
+ ctx.save();ctx.shadowColor='#24150db0';ctx.shadowBlur=w*.007;ctx.shadowOffsetX=w*.004;ctx.shadowOffsetY=w*.006;
+ ctx.drawImage(art,x,y,a,b);ctx.restore();
+ const shade=ctx.createLinearGradient(x,y,x+a,y+b);
+ shade.addColorStop(0,'#fff5da18');shade.addColorStop(1,'#2915083a');ctx.fillStyle=shade;ctx.fillRect(x,y,a,b);
+ if(!guides||!detail)return;
+ const dims=W[S.o].m.match(/[0-9,]+/g).map(t=>Number(t.replace(',','.')));
+ const custom=S.medida.trim().match(/^[0-9]+(?:[.,][0-9]+)?/);
+ const cm=custom?custom[0]:(a>b?Math.max(...dims):Math.min(...dims)).toLocaleString('es-AR');
+ const fs=Math.max(14,w*.014),line=y>fs*2.65?y-fs*1.65:y+b+fs*1.8<h?y+b+fs*1.8:y+fs*1.8;
+ ctx.save();ctx.strokeStyle=ctx.fillStyle='white';ctx.shadowColor='#241400aa';ctx.shadowBlur=4;
+ ctx.lineWidth=Math.max(1,w*.0014);ctx.beginPath();
+ ctx.moveTo(x,line);ctx.lineTo(x+a,line);
+ for(const u of [x,x+a]){ctx.moveTo(u,line-fs*.32);ctx.lineTo(u,line+fs*.32)}
+ for(const i of [-1,1])for(const j of [-1,1]){
+ const u=x+a/2+i*(a/2+fs*.65),v=y+b/2+j*(b/2+fs*.65);
+ ctx.moveTo(u-i*fs,v);ctx.lineTo(u,v);ctx.lineTo(u,v-j*fs)}
+ ctx.stroke();ctx.font='500 '+fs+'px Arial';ctx.textAlign='center';ctx.fillText(cm+' cm',x+a/2,line-fs*.42);ctx.restore()
+}
+if(detail){
+ const img=new Image();img.onload=()=>{
+ if(roomPhoto)return;
+ roomPhoto=img;scene.width=img.width;scene.height=img.height;px=.512;py=.282;
+ $('scale').value=['meis','fauno'].includes(detail)?35:37;
+ $('editor').hidden=false;$('hint').textContent='Ambiente ilustrativo · Arrastrá la obra para ubicarla. Escala visual orientativa.';compose()
+ };img.src='f/sala.jpg'
+}
+
+
+
+
+
+
 $('upload').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
  const img=await createImageBitmap(file),k=Math.min(1,2200/Math.max(img.width,img.height));
- roomPhoto?.close();roomPhoto=img;scene.width=img.width*k;scene.height=img.height*k;
- $('example').hidden=true;$('editor').hidden=false;$('notice').textContent='';px=py=.5;await draw();compose()
+ roomPhoto?.close?.();roomPhoto=img;scene.width=img.width*k;scene.height=img.height*k;
+ $('hint').textContent='Arrastrá la obra para ubicarla. Escala visual orientativa.';$('editor').hidden=false;$('notice').textContent='';px=py=.5;await draw();compose()
  }catch{$('notice').textContent='Probá con otra imagen JPG o PNG.'}
 };
-$('scale').oninput=compose;
+ $('scale').oninput=()=>compose();
 scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);movePicture(e)};
 scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))movePicture(e)};
 function movePicture(e){const r=scene.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;compose()}
-$('exportRoom').onclick=()=>{const a=document.createElement('a');a.download='Tinker-'+S.o+'.jpg';a.href=scene.toDataURL('image/jpeg',.94);a.click()};
+$('exportRoom').onclick=()=>{compose(false);const a=document.createElement('a');a.download='Tinker-'+S.o+'.jpg';a.href=scene.toDataURL('image/jpeg',.94);a.click();compose()};
 function paint(t,w,h,dpr,foot){
  const o=W[S.o];cv.width=w;cv.height=h;gl.viewport(0,0,w,h);gl.bindTexture(gl.TEXTURE_2D,t);
  let[a,b]=o.tam;const f=Math.min(a,b)*o.fw,g=f*.16;a+=2*(f+g);b+=2*(f+g);if(S.giro)[a,b]=[b,a];
@@ -595,16 +655,16 @@ function paint(t,w,h,dpr,foot){
  if(!foot || roomPhoto || detail){
   art.width=Math.round(z[0]);art.height=Math.round(z[1]);
   art.getContext('2d').drawImage(cv,(w-z[0])/2,top+(h-top-bot-z[1])/2,...z,0,0,art.width,art.height);
-  if(detail&&foot===74&&showArt){
-   $('mainPic').hidden=true;art.hidden=false;$('caption').textContent='Simulación de color · '+parts().join(' · ');
-   for(const button of $('views').children)button.setAttribute('aria-pressed','false')
-  }
+  if(detail)refreshViews();
+
+
+
   compose()
  }}
 async function draw(){
  if(!gl)return;const id=++want,o=S.o;const slow=setTimeout(()=>{if(id===want)$('msg').hidden=false},250);
  try{const t=await load(o);if(id!==want)return;const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);
-  paint(t,Math.round(r.width*d),Math.round(r.height*d),d,74);$('msg').hidden=true}
+  paint(t,Math.max(detail?1600:0,Math.round(r.width*d)),Math.max(detail?1450:0,Math.round(r.height*d)),d,74);$('msg').hidden=true}
  catch(e){if(id===want){$('msg').hidden=false;$('msg').textContent='No se pudo cargar la foto. Tocá la obra de nuevo.'}}
  finally{clearTimeout(slow)}}
 
@@ -631,7 +691,7 @@ function ui(){updateContact();if(detail)syncCard(); $('piece').textContent=W[S.o
   x.dataset.f='c'+k;x.onclick=()=>{S[tab]=k;go()};return x}));
  if(f)document.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true});
  $('sum').textContent=o.n+', '+o.m+'. '+parts().join('. ')+'.'+(S.giro?' Girada.':'')}
-function go(){showArt=true;ui();draw();const h=[S.o,S.fondo,W[S.o].z.lineas&&S.lineas,W[S.o].z.marco&&S.marco,S.pared,S.giro&&'girada'].filter(Boolean).join('-');mine='#'+h;
+function go(){ui();draw();const h=[S.o,S.fondo,W[S.o].z.lineas&&S.lineas,W[S.o].z.marco&&S.marco,S.pared,S.giro&&'girada'].filter(Boolean).join('-');mine='#'+h;
  try{localStorage.setItem('tinker-colores',JSON.stringify(S))}catch{}}
 let mine='';
 const say=t=>$('st').textContent=t;
@@ -661,7 +721,7 @@ function boot(d){
  if(gl)try{setup()}catch(e){console.error(e);gl=null}
  if(!gl){$('msg').textContent='Esta es la foto de la obra. Para probar los colores, abrí la página en Chrome o Safari.';$('msg').classList.add('sin');$('turn').hidden=true}
  if(!gl){$('upload').disabled=true;$('notice').textContent='Activá WebGL para probar tu foto.'}
- ui();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();ro.observe($('stage'))}},{rootMargin:'900px'});io.observe($('stage'));if(fromHash())$('colores').scrollIntoView()}
+ ui();if(detail)draw();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();ro.observe($('stage'))}},{rootMargin:'900px'});io.observe($('stage'));if(fromHash())$('colores').scrollIntoView()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 
 const foto=async()=>{const t=await load(S.o);paint(t,1080,1350,1,40);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));draw();return new File([b],'Tinker_'+W[S.o].n+'_simulacion.jpg',{type:'image/jpeg'})};
@@ -791,5 +851,35 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 #example{margin:20px 0}#example img{width:100%;max-height:65vh;object-fit:contain;background:#e8e0d4}#example figcaption{margin-top:8px;font-size:14px}
 .photo canvas{max-width:92%;max-height:92%;filter:drop-shadow(3px 8px 9px #291e1433)}
 .photo>*[hidden],#example[hidden]{display:none}
+</style><style>
+#card{padding-bottom:30px}
+.layout{grid-template-columns:minmax(0,2.06fr) minmax(320px,1fr);gap:3vw}
+.photo,#views button{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:#d7bea2 url(f/sala.jpg) 16% 0/410% auto no-repeat}
+.photo{height:auto;aspect-ratio:1.69}
+.photo:after,#views button:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#51290920 2%,transparent 20%,#fff5c648 27%,transparent 32%,#4c291028 34%,transparent 40%,#ffedb249 46%,transparent 51%,#301c1922 66%,#150b0255 94%);mix-blend-mode:multiply}
+.photo canvas,#views canvas,#mainPic,#views img{position:absolute;max-width:86%;max-height:83%;width:auto;height:auto;object-fit:contain;padding:0;filter:contrast(1.19) saturate(.68) brightness(.96);box-shadow:1px 2px 2px #25180999,5px 10px 13px #2a1c1080;transition:transform .35s}
+#views{margin:14px 0 6px}#views button{height:auto;aspect-ratio:1.72}
+#frame[data-view="1"]>* ,#views button:nth-child(2)>*{transform:scale(3.9)}
+#frame[data-view="2"]>*,#views button:nth-child(3)>*{transform:perspective(75vw) rotateY(-35deg) scale(.92);box-shadow:5px 0 #493524,10px 12px 24px #25150080}
+#views button:nth-child(3)>*{transform:perspective(24vw) rotateY(-37deg) scale(.9)}
+#caption,#hint{font-size:13px;color:#655e55}
+.info{gap:clamp(12px,1.22vw,20px)}.info h1{font-size:clamp(72px,8vw,122px);line-height:.89;margin-top:.1em}
+.info p{font-size:clamp(17px,1.6vw,24px)}
+.info select{margin-top:10px;padding:9px 16px}.info hr{margin:4px 0 8px}
+#choices{gap:13px;flex-wrap:wrap}#choices button{width:clamp(33px,3.4vw,52px);height:auto;aspect-ratio:1}
+#card #ask{margin-top:12px;font-size:18px}.minor,.roomhead,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.minor{width:100%;font-size:15px}.minor a{color:inherit;text-underline-offset:5px}
+#room{border:0;padding-top:0;padding-bottom:44px}
+.roomhead{padding:28px 0 16px;border-top:1px solid var(--ink)}
+.roomhead h2{font-size:clamp(36px,5.6vw,84px)}
+#room button{background:none;color:inherit;border:1px solid;padding:10px 16px;margin:0}
+#room #upload,#notice:empty{display:none}
+#scene{max-height:none;width:100%;height:auto}
+#room #exportRoom{border:0;padding:10px 0}
+#room label{margin:0}#room .bar{padding:6px 0}
+#room .minor{margin-top:26px}
+@media(max-width:850px){.layout{grid-template-columns:100%;gap:26px}.photo{aspect-ratio:1.42}#views{gap:8px}#card{padding-top:18px}#room .roomhead h2{font-size:clamp(29px,7vw,44px)}#room button{padding:8px;font-size:14px}#room input[type=range]{width:24vw}#room label{gap:8px}.minor{font-size:14px}.info h1{margin:0}.roomhead{padding:20px 0 14px}#views button:nth-child(3)>*{transform:perspective(45vw) rotateY(-35deg) scale(.93)}}
+#room .bar input{width:min(26vw,340px)}#room .bar{padding:12px 0}
+@media(max-width:850px){#room .bar input{width:24vw}.photo,#views button{background-position:16% top}.info{gap:12px}}
 </style></body>
 </html>
