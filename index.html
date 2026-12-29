@@ -116,8 +116,9 @@ h3{font-size:16px;font-weight:500}
 .works [aria-pressed=true]{font-weight:600}
 </style>
 <section>
-<h3>Obra</h3>
-<div class="works" id="works"></div>
+<h3>Tus colores</h3>
+<div class="tabs" id="tabs" role="tablist" aria-label="Parte a pintar"></div>
+<div class="sw" id="sw" role="group" aria-label="Colores"></div>
 </section>
 
 <style>
@@ -144,9 +145,8 @@ h3{font-size:16px;font-weight:500}
 .sw [aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:2px solid var(--ink);border-radius:9px}
 </style>
 <section>
-<h3>Tus colores</h3>
-<div class="tabs" id="tabs" role="tablist" aria-label="Parte a pintar"></div>
-<div class="sw" id="sw" role="group" aria-label="Colores"></div>
+<h3>Obra</h3>
+<div class="works" id="works"></div>
 </section>
 
 <style>
@@ -159,7 +159,9 @@ h3{font-size:16px;font-weight:500}
 .acts a{background:var(--ink);color:var(--bg)}
 .fine{font-size:14px;color:var(--soft)}
 </style>
-<section class="order">
+
+</div>
+<div class="pedido"><section class="order">
 <h3>Tu pedido</h3>
 <p id="sum"></p>
 <label for="medida">¿Qué medida necesitás? (opcional)
@@ -171,8 +173,7 @@ h3{font-size:16px;font-weight:500}
 </div>
 <p id="st" role="status" class="fine">El mensaje se abre con tu selección. Si podés, sumá una foto de tu pared.</p>
 </section>
-<p class="fine">Esta es una simulación sobre fotos de obras reales. El color final puede variar según la pintura, el material y la luz. Medidas, valor y plazo se confirman por mensaje.</p>
-</div>
+<p class="fine">Esta es una simulación sobre fotos de obras reales. El color final puede variar según la pintura, el material y la luz. Medidas, valor y plazo se confirman por mensaje.</p></div>
 </section>
 <style>
 .app{border-block:1px solid var(--line)}
@@ -637,5 +638,17 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 @media(max-width:850px){#light{display:flex;flex-direction:column}#light #relief{height:80vw;max-height:460px}#light h2{margin-top:20px}#light label{margin-block:10px}#light small{margin-bottom:24px}}
 #light label{margin-inline:3vw}#light label input[type=range]{width:100%;flex:1}#light label input[type=checkbox]{accent-color:#c6a97e}
 @media(max-width:850px){#light label,#light h2,#light small{margin-inline:6vw}}
- .head .brand{display:flex;align-items:center;gap:5px}.brand img{margin-right:4px}@media(max-width:760px){.brand img{width:28px;height:28px;margin-right:1px}}@media(max-width:365px){.head .brand{font-size:0;gap:2px}}</style></body>
+ .head .brand{display:flex;align-items:center;gap:5px}.brand img{margin-right:4px}@media(max-width:760px){.brand img{width:28px;height:28px;margin-right:1px}}@media(max-width:365px){.head .brand{font-size:0;gap:2px}}
+/* La obra no queda fija al bajar: colores al lado y pedido en una franja aparte */
+.app .stage{position:relative;top:auto}
+.app .pedido{grid-column:1/-1;border-top:1px solid var(--line);padding:28px var(--pad) 36px;display:grid;gap:14px}
+.app .pedido .order{border:0;padding:0}
+@media(min-width:900px){
+.app .stage{height:auto;max-height:none;min-height:640px}.app .stage canvas{position:absolute;inset:0}
+.app .panel{padding-block:28px;gap:18px;align-content:center}
+.app .pedido{padding-inline:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)))}
+.app .pedido .order{grid-template-columns:1fr 1fr 1fr;column-gap:40px;align-items:start}
+.app .pedido h3,.app .pedido #st{grid-column:1/-1}
+}
+</style></body>
 </html>
