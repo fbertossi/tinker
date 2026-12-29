@@ -8,7 +8,7 @@
 <meta property="og:title" content="Tinker Estudio"><meta property="og:description" content="Relieves hechos a pedido. Elegí la obra y probá los colores."><meta property="og:type" content="website"><meta property="og:url" content="https://tinker.ar/"><meta property="og:image" content="https://tinker.ar/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://tinker.ar/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf5ec">
-<link rel="icon" type="image/svg+xml" href="https://tinker.ar/icono.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png"><link rel="icon" type="image/svg+xml" href="/icono.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/sitio.webmanifest">
 <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Newsreader;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&display=swap">
@@ -65,7 +65,7 @@ h3{font-size:16px;font-weight:500}
 
 <header class="head in"><a href="#obras" class="brand"><img alt="" width="36" height="36" src="icono.svg"><span class="marca"><strong>Tinker</strong> Estudio</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menú ☰</button>
-<nav id="links"><a href="#coleccion">Obras</a><a href="#colores">Colores</a><a href="https://tinker.ar/parametric/">Laboratorio</a><a href="#arquitectos">Arquitectos</a><a href="#estudio">Estudio</a></nav>
+<nav id="links"><a href="#coleccion">Obras</a><a href="#colores">Colores</a><a href="https://tinker.ar/parametric/">Laboratorio</a><a href="#arquitectos">Arquitectos</a><a href="#estudio">El estudio</a></nav>
 <a href="#encargos">Encargar ↗</a></header>
 <div class="hero"><div><h1>La luz termina<br>la obra.</h1><p>Relieves de gran formato.</p>
 <a href="#coleccion">Ver colección ↓</a></div><a href="?obra=meis" id="heroPic"><img loading="lazy" src="f/meis.jpg" alt="Meis sobre un aparador"><em>Meis　 /　165 × 88 cm</em></a></div>
@@ -90,26 +90,6 @@ h3{font-size:16px;font-weight:500}
 
 
 
-
-<style>
-.amb{display:grid;gap:34px 24px;margin-top:clamp(28px,4vw,52px)}
-.amb figure{margin:0}
-.amb img{border-radius:3px;display:block;width:100%;height:clamp(300px,37vw,540px);object-fit:cover}
-.amb figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--soft)}
-.amb b{color:var(--ink);font-weight:500}
-.note{font-size:15px;color:var(--soft);margin-top:32px}
-@media(min-width:760px){.amb{grid-template-columns:repeat(12,1fr)}.amb figure:nth-child(1),.amb figure:nth-child(4){grid-column:span 7}.amb figure:nth-child(2),.amb figure:nth-child(3){grid-column:span 5}}
-</style>
-<section class="sec in">
-<h2>De cerca y en la pared</h2>
-<div class="amb">
-<figure><img src="f/meis.jpg" alt="Meis, relieve de bandas curvas simétricas, sobre un mueble de madera" loading="lazy" style="object-position:50% 20%"><figcaption><b>Meis.</b> 165 × 88 cm</figcaption></figure>
-<figure><img src="f/detalle.jpg" alt="Detalle de Hueso, con surcos profundos que se abren desde un eje" loading="lazy" style="object-position:50% 40%"><figcaption><b>Hueso, detalle.</b> La luz de costado marca cada corte</figcaption></figure>
-<figure><img src="f/arca.jpg" alt="Arca, relieve vertical con haces de líneas doradas sobre fondo azul" loading="lazy" style="object-position:50% 10%"><figcaption><b>Arca.</b> 175 × 87,5 cm</figcaption></figure>
-<figure><img src="f/fauno.jpg" alt="Fauno, relieve gris con marco amarillo" loading="lazy" style="object-position:50% 25%"><figcaption><b>Fauno.</b> 150 × 85 cm</figcaption></figure>
-</div>
-<p class="note">Las fotos son de obras reales. Los ambientes son ilustrativos.</p>
-</section>
 
 <style>
 .app{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -888,5 +868,18 @@ body:not(.detail) #room,body:not(.detail) .try{display:none}
 .cta .pill:not(.alt){background:#fff;color:#171410}
 .foot{color:#dccfbe}.foot a,.foot .logo{color:#fff}.foot .in{border-top:1px solid #6b5f52;padding-top:26px}
 .enc li b{color:var(--ink)}
+
+/* Barra: todo sobre la misma línea; el menú va a la derecha, separado de la marca */
+.head.in{padding-top:7px;display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:flex-start;gap:0 clamp(18px,2vw,32px)}
+.head .brand{align-items:baseline;margin-right:auto}.head .brand img{align-self:center}
+.marca span,.marca{color:var(--ink)}
+.head nav{gap:clamp(18px,2vw,32px);align-items:baseline}
+.head>a:last-child{font-weight:600}
+@media(max-width:979px){
+#menu{display:block;border:0;background:none;padding:12px 4px;min-height:44px}
+#links{display:none;width:100%;order:4;justify-content:space-between;flex-wrap:wrap;gap:0 14px}
+#menu[aria-expanded=true]+nav{display:flex}
+}
+@media(max-width:430px){.head.in{gap:0 12px}#links{gap:0 6px;flex-wrap:nowrap}#links a{font-size:13.5px}}
 </style></body>
 </html>
