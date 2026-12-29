@@ -82,15 +82,12 @@ h3{font-size:16px;font-weight:500}
 <div class="info"><h1 id="titleWork"></h1><p id="material"></p>
 <hr><label>Medida<br><select id="sizeChoice"><option id="original"></option><option value="custom">A medida</option></select></label>
 <input hidden id="custom" maxlength="60" placeholder="Ancho × alto en cm" aria-label="Medida personalizada">
-<div>Color</div><div id="choices"></div>
+<div id="colorName">Color</div><div id="choices"></div>
 
 <a id="ask" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
 <div class="minor"><a href="#room">Ver en mi pared ↓</a><a href="#colores">Personalizar ↓</a></div></div></div>
 </section>
-<section class="escala" id="escala">
-<div class="in"><h2>A escala</h2><p>Las seis en la misma pared, en proporción a su medida real.</p></div>
-<div class="riel"><div class="fila" id="fila" role="group" aria-label="Obras a escala"></div><div class="metro" role="img" aria-label="Referencia de un metro"></div></div>
-</section>
+
 
 
 
@@ -413,15 +410,15 @@ if(detail){
 
 
  $('sizeChoice').onchange=()=>{const custom=$('sizeChoice').value==='custom';$('custom').hidden=!custom;if(custom)$('custom').focus();else $('custom').value='';$('custom').oninput()};
- $('custom').oninput=()=>{$('medida').value=$('custom').value;$('medida').oninput({target:$('medida')});compose()};
- $('medida').addEventListener('input',()=>{$('custom').value=$('medida').value;$('custom').hidden=!$('medida').value;$('sizeChoice').selectedIndex=$('medida').value?1:0;compose()});
+ $('custom').oninput=()=>{$('medida').value=$('custom').value;$('medida').oninput({target:$('medida')});largo=largoReal();compose()};
+ $('medida').addEventListener('input',()=>{$('custom').value=$('medida').value;$('custom').hidden=!$('medida').value;$('sizeChoice').selectedIndex=$('medida').value?1:0;largo=largoReal();compose()});
 }
 function syncCard(){
- const o=W[S.o];
+ const o=W[S.o];$('colorName').textContent='Color: '+(o.c.find((c,i)=>same(combo(S.o,i)))?.[0]||'personalizado');
  $('choices').replaceChildren(...o.c.map(([name],i)=>{
   const q=combo(S.o,i),b=document.createElement('button');
   b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',same(q));
-  b.style.background=COL[q.fondo][1];;b.style.order=({crudo:0,blanco:0,arena:1,terracota:2,verde:3,negro:6})[q.fondo]??4;
+  {const c2=q.lineas||q.marco||q.fondo;b.style.background=`linear-gradient(90deg,${COL[q.fondo][1]} 50%,${COL[c2][1]} 50%)`}b.style.order=({crudo:0,blanco:0,arena:1,terracota:2,verde:3,negro:6})[q.fondo]??4;
   b.disabled=!gl;b.onclick=()=>{S={...S,...q};go()};
   return b
  }))
@@ -487,7 +484,7 @@ const load=o=>TEX[o]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>{c
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ok(t)};
  i.onerror=()=>{delete TEX[o];no(Error('foto'))};i.src='w/'+o+'.jpg'});
 const scene=$('scene'),ctx=scene.getContext('2d');
-let roomPhoto=null,px=.5,py=.5;
+let roomPhoto=null,px=.5,py=.5,ambiente=false,movida=false,largo=0;
 $('menu').onclick=()=> $('menu').setAttribute('aria-expanded',$('menu').getAttribute('aria-expanded')!=='true');
 $('links').onclick=()=> $('menu').setAttribute('aria-expanded','false');
 
@@ -591,10 +588,15 @@ function refreshViews(){
 }
 
 $('pick').onclick=()=>$('upload').click();
+const PX=3.7,SOFA=742;
+const largoReal=()=>{const n=t=>(t.match(/[0-9]+(?:[.,][0-9]+)?/g)||[]).map(x=>Number(x.replace(',','.')));const c=Math.max(0,...n(S.medida));return Math.min(260,c>=30?c:Math.max(...n(W[S.o].m)))};
 function compose(guides=true){
  if(!roomPhoto||!art.width)return;
  const w=scene.width,h=scene.height,limit=Math.min(w,h*art.width/art.height);
- const a=limit*Number($('scale').value)/100,b=a*art.height/art.width;
+ // En la sala propia, 3,7 px de la foto equivalen a 1 cm sobre la pared
+ if(ambiente)$('scale').value=100*largo*PX*Math.min(1,art.width/art.height)/limit;
+ const a=ambiente?largo*PX*Math.min(1,art.width/art.height):limit*Number($('scale').value)/100,b=a*art.height/art.width;
+ if(ambiente&&!movida)py=(SOFA-42-b/2)/h;
  const x=Math.max(0,Math.min(w-a,px*w-a/2)),y=Math.max(0,Math.min(h-b,py*h-b/2));
  ctx.drawImage(roomPhoto,0,0,w,h);
  ctx.save();ctx.shadowColor='#24150db0';ctx.shadowBlur=w*.007;ctx.shadowOffsetX=w*.004;ctx.shadowOffsetY=w*.006;
@@ -604,7 +606,7 @@ function compose(guides=true){
  if(!guides||!detail)return;
  const dims=W[S.o].m.match(/[0-9,]+/g).map(t=>Number(t.replace(',','.')));
  const custom=S.medida.trim().match(/^[0-9]+(?:[.,][0-9]+)?/);
- const cm=custom?custom[0]:(a>b?Math.max(...dims):Math.min(...dims)).toLocaleString('es-AR');
+ const cm=ambiente?(Math.abs(largo-Math.max(...dims))<.6?(a>b?Math.max(...dims):Math.min(...dims)):Math.round(a/PX)).toLocaleString('es-AR'):custom?custom[0]:(a>b?Math.max(...dims):Math.min(...dims)).toLocaleString('es-AR');
  const fs=Math.max(14,w*.014),line=y>fs*2.65?y-fs*1.65:y+b+fs*1.8<h?y+b+fs*1.8:y+fs*1.8;
  ctx.save();ctx.strokeStyle=ctx.fillStyle='white';ctx.shadowColor='#241400aa';ctx.shadowBlur=4;
  ctx.lineWidth=Math.max(1,w*.0014);ctx.beginPath();
@@ -618,10 +620,9 @@ function compose(guides=true){
 if(detail){
  const img=new Image();img.onload=()=>{
  if(roomPhoto)return;
- roomPhoto=img;scene.width=img.width;scene.height=img.height;px=.512;py=.282;
- $('scale').value=['meis','fauno'].includes(detail)?35:37;
- $('editor').hidden=false;$('hint').textContent='Ambiente ilustrativo · Arrastrá la obra para ubicarla. Escala visual orientativa.';compose()
- };img.src='f/sala.jpg'
+ roomPhoto=img;scene.width=img.width;scene.height=img.height;px=.592;ambiente=true;largo=largoReal();
+ $('editor').hidden=false;$('hint').textContent='Ambiente ilustrativo. La obra arranca en su medida real aproximada. Arrastrala para ubicarla.';compose()
+ };img.src='f/sala-alta.jpg'
 }
 
 
@@ -633,14 +634,14 @@ $('upload').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
  const img=await createImageBitmap(file),k=Math.min(1,2200/Math.max(img.width,img.height));
- roomPhoto?.close?.();roomPhoto=img;scene.width=img.width*k;scene.height=img.height*k;
+ roomPhoto?.close?.();ambiente=false;roomPhoto=img;scene.width=img.width*k;scene.height=img.height*k;
  $('hint').textContent='Arrastrá la obra para ubicarla. Escala visual orientativa.';$('editor').hidden=false;$('notice').textContent='';px=py=.5;await draw();compose()
  }catch{$('notice').textContent='Probá con otra imagen JPG o PNG.'}
 };
- $('scale').oninput=()=>compose();
+ $('scale').oninput=()=>{if(ambiente)largo=Math.min(260,Math.min(scene.width,scene.height*art.width/art.height)*Number($('scale').value)/100/PX/Math.min(1,art.width/art.height));compose()};
 scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);movePicture(e)};
 scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))movePicture(e)};
-function movePicture(e){const r=scene.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;compose()}
+function movePicture(e){movida=true;const r=scene.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;compose()}
 $('exportRoom').onclick=()=>{compose(false);const a=document.createElement('a');a.download='Tinker-'+S.o+'.jpg';a.href=scene.toDataURL('image/jpeg',.94);a.click();compose()};
 function paint(t,w,h,dpr,foot){
  const o=W[S.o];cv.width=w;cv.height=h;gl.viewport(0,0,w,h);gl.bindTexture(gl.TEXTURE_2D,t);
@@ -671,7 +672,7 @@ async function draw(){
 // ---------- textos y controles ----------
 const low=s=>s[0].toLowerCase()+s.slice(1);
 const parts=()=>Object.entries(W[S.o].z).map(([k,n])=>n+': '+low(COL[S[k]][0]));
-const order=()=>{const o=W[S.o];return'Hola, quiero consultar por '+o.n+' ('+o.m+').\n'+parts().join('\n')+(S.giro?'\nPosición: girada':'')+(S.medida.trim()?'\nMedida que necesito: '+S.medida.trim():'')+'\n¿Me pasan el valor y el plazo?'};
+const order=()=>{const o=W[S.o];return'Hola, quiero consultar por '+o.n+' ('+o.m+').\n'+parts().join('\n')+(S.giro?'\nPosición: apaisada':'')+(S.medida.trim()?'\nMedida que necesito: '+S.medida.trim():'')+'\n¿Me pasan el valor y el plazo?'};
 const el=(t,p,...c)=>{const e=document.createElement(t);for(const k in p)k in e&&k!=='style'?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c);return e};
 const same=c=>KEYS.every(k=>k==='pared'||S[k]===c[k]);
 function ui(){updateContact();if(detail)syncCard(); $('piece').textContent=W[S.o].n;
@@ -690,7 +691,7 @@ function ui(){updateContact();if(detail)syncCard(); $('piece').textContent=W[S.o
  $('sw').replaceChildren(...L.map(k=>{const[n,h,m]=T[k];const x=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(S[tab]===k),style:'background:'+(m===1?`linear-gradient(135deg,${h},#fff6 48%,${h} 62%),${h}`:h)});
   x.dataset.f='c'+k;x.onclick=()=>{S[tab]=k;go()};return x}));
  if(f)document.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true});
- $('sum').textContent=o.n+', '+o.m+'. '+parts().join('. ')+'.'+(S.giro?' Girada.':'')}
+ $('sum').textContent=o.n+', '+o.m+'. '+parts().join('. ')+'.'+(S.giro?' Apaisada.':'')}
 function go(){ui();draw();const h=[S.o,S.fondo,W[S.o].z.lineas&&S.lineas,W[S.o].z.marco&&S.marco,S.pared,S.giro&&'girada'].filter(Boolean).join('-');mine='#'+h;
  try{localStorage.setItem('tinker-colores',JSON.stringify(S))}catch{}}
 let mine='';
@@ -699,9 +700,6 @@ const copy=async()=>{try{await navigator.clipboard.writeText(order());return tru
 
 // grilla de entrada
 $('wall').append(...['arca','meis','fauno','erdos','hueso','bubbles'].map(k=>{const x=el('button',{type:'button','aria-label':W[k].n+', '+W[k].m+'. Ver obra'},el('i',{},el('img',{src:'c/'+k+'.jpg',loading:'lazy',alt:''})),el('span',{},el('b',{},W[k].n),W[k].m));x.onclick=()=>location.assign("?obra="+k);return x}));
-// obras a escala: x e y en centímetros
-{const cuadro=(k,x,y,f=k)=>{const b=el('button',{type:'button','aria-label':W[k].n+', '+W[k].m+'. Ver obra'},el('i',{},el('img',{src:'c/'+f+'.jpg',alt:'',loading:'lazy'})),el('span',{},el('b',{},W[k].n),W[k].m));b.style.setProperty('--x',x);b.style.setProperty('--y',y);b.onclick=()=>location.assign("?obra="+k);return b};
-$('fila').append(cuadro('arca',87.5,175),el('div',{className:'par'},cuadro('meis',165,88,'meis-h'),cuadro('fauno',150,85,'fauno-h')),cuadro('erdos',110,155),cuadro('hueso',81,112),cuadro('bubbles',76.5,110));}
 $('works').append(...Object.entries(W).map(([k,o])=>{const x=el('button',{type:'button'},el('span',{},el('img',{src:'t/'+k+'.jpg',alt:''})),o.n);x.dataset.o=k;x.onclick=()=>{if(detail&&k!==detail)return location.assign('?obra='+k);if(k!==S.o)S={...combo(k,0),giro:k==='meis'?1:0,medida:S.medida};go()};return x}));
 $('turn').onclick=()=>{S.giro=S.giro?0:1;go()};
 $('medida').oninput=e=>{S.medida=e.target.value;updateContact();try{localStorage.setItem('tinker-colores',JSON.stringify(S))}catch{}};
@@ -717,7 +715,7 @@ const ro=new ResizeObserver(()=>draw());
 function boot(d){
  let s=good(d),g=null;try{g=good(JSON.parse(localStorage.getItem('tinker-colores')))}catch{}
  if(!s&&(s=fromHash())&&g)s.medida=g.medida;s??=g;
- if(detail)s={...combo(detail,0),giro:detail==='meis'?1:0,medida:''}; if(s)S=s;$('medida').value=S.medida;
+ if(detail)s={...combo(detail,0),giro:W[detail].gira?1:0,medida:''}; if(s)S=s;$('medida').value=S.medida;
  if(gl)try{setup()}catch(e){console.error(e);gl=null}
  if(!gl){$('msg').textContent='Esta es la foto de la obra. Para probar los colores, abrí la página en Chrome o Safari.';$('msg').classList.add('sin');$('turn').hidden=true}
  if(!gl){$('upload').disabled=true;$('notice').textContent='Activá WebGL para probar tu foto.'}
@@ -800,23 +798,8 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 
 
 
-/* Obras a escala */
-.escala{background:linear-gradient(115deg,#efe7da,var(--wall) 50%,#d8cbb8);padding-block:clamp(40px,4.5vw,64px) 28px}
-.escala h2,.arq h2{font:normal clamp(36px,4vw,60px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.035em}
-.escala .in p{margin-top:8px;color:#4c453b}
-.riel{overflow-x:auto;max-width:1320px;margin-inline:auto;padding:28px var(--pad) 14px;container-type:inline-size}
-.fila,.metro{--u:1.7px}
-.fila{display:flex;justify-content:space-between;align-items:center;gap:26px;width:max-content}
-.fila .par{display:grid;gap:22px}
-.fila button{border:0;background:none;padding:0;text-align:left;display:block;width:calc(var(--x)*var(--u))}
-.fila i{display:block;height:calc(var(--y)*var(--u));box-shadow:0 1px 2px #0004,0 14px 24px -10px #0006}
-.fila img{display:block;width:100%;height:100%;object-fit:cover}
-.fila span{display:block;margin-top:9px;font-size:14px;line-height:1.3;color:#4c453b;white-space:nowrap}
-.fila b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
-.metro{position:relative;width:calc(100*var(--u));height:8px;margin:24px 0 30px;border:solid var(--ink);border-width:0 1px 1px}
-.metro::after{content:"1 metro";position:absolute;top:11px;left:0;font-size:14px}
-@media(min-width:900px){.riel{overflow:visible}.fila,.metro{--u:calc(100cqw/610)}.fila{width:100%;gap:0}}
 /* Arquitectos */
+.arq h2{font:normal clamp(36px,4vw,60px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.035em}
 .arq{display:grid;background:#2b241e;color:#fff}
 .arq figure{margin:0;position:relative;height:min(85vw,440px)}
 .arq img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
@@ -830,7 +813,7 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 @media(min-width:900px){.arq{grid-template-columns:7fr 5fr;min-height:620px}.arq figure{height:auto}.arq img{position:absolute;inset:0}.arq .t{padding:60px max(var(--pad),calc((100vw - 1320px)/2 + var(--pad))) 60px 56px}}
 @media(max-width:760px){#links{flex-wrap:wrap}}
 </style><style>
-.detail .hero,.detail #coleccion,.detail #wall,.detail #escala{display:none}
+.detail .hero,.detail #coleccion,.detail #wall,.detail .crear,.detail .sec:has(.amb),.detail .arq,.detail .est{display:none}
 #card{padding-block:28px 48px}#card a{color:inherit;text-underline-offset:5px}
 .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(310px,1fr);gap:3vw;margin-top:22px}
 .photo{background:#e3d9cc;height:clamp(390px,38vw,610px);display:grid;place-items:center;overflow:hidden}
@@ -881,5 +864,8 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 @media(max-width:850px){.layout{grid-template-columns:100%;gap:26px}.photo{aspect-ratio:1.42}#views{gap:8px}#card{padding-top:18px}#room .roomhead h2{font-size:clamp(29px,7vw,44px)}#room button{padding:8px;font-size:14px}#room input[type=range]{width:24vw}#room label{gap:8px}.minor{font-size:14px}.info h1{margin:0}.roomhead{padding:20px 0 14px}#views button:nth-child(3)>*{transform:perspective(45vw) rotateY(-35deg) scale(.93)}}
 #room .bar input{width:min(26vw,340px)}#room .bar{padding:12px 0}
 @media(max-width:850px){#room .bar input{width:24vw}.photo,#views button{background-position:16% top}.info{gap:12px}}
+
+/* Sala más alta */
+#scene{max-height:min(88vh,900px)}
 </style></body>
 </html>
