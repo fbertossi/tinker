@@ -79,7 +79,7 @@ h3{font-size:16px;font-weight:500}
 <div><div class="photo" id="frame" data-view="0"><img id="mainPic" alt="" fetchpriority="high"></div>
 <div id="views"></div><small id="caption" aria-live="polite"></small></div>
 
-<div class="info"><h1 id="titleWork"></h1><p id="material"></p>
+<div class="info"><h1 id="titleWork"></h1><p id="material"></p><p class="mano">Tallado con router CNC.<br>Pintado y terminado a mano.</p>
 <hr><label>Medida<br><select id="sizeChoice"><option id="original"></option><option value="custom">A medida</option></select></label>
 <input hidden id="custom" maxlength="60" placeholder="Ancho × alto en cm" aria-label="Medida personalizada">
 <div id="colorName">Color</div><div id="choices"></div>
@@ -304,7 +304,7 @@ h3{font-size:16px;font-weight:500}
 <img src="f/cemento.jpg" alt="Detalle de Fauno: el grano alrededor de una forma ovalada" loading="lazy">
 <div>
 <h2>El estudio</h2>
-<p>Tinker es el estudio de Federico Bertossi. Cada relieve se diseña y se talla con router CNC en el taller.</p>
+<p>Tinker es el estudio de Federico Bertossi. Cada relieve se diseña y se talla con router CNC en el taller. Después se pinta y se termina a mano.</p>
 <p>Partimos de líneas y bandas que se cruzan, doblan y se repiten en espejo. De frente se ve una geometría. Con la luz de costado aparecen el volumen, la sombra y el grano del material, y por eso la misma obra cambia a lo largo del día.</p>
 <p>Trabajamos con particulares y también con estudios de arquitectura e interiorismo.</p>
 </div>
@@ -881,5 +881,7 @@ body:not(.detail) #room,body:not(.detail) .try{display:none}
 #menu[aria-expanded=true]+nav{display:flex}
 }
 @media(max-width:430px){.head.in{gap:0 12px}#links{gap:0 6px;flex-wrap:nowrap}#links a{font-size:13.5px}}
+
+.info .mano{font-size:16px;line-height:1.5;color:#5b544a;margin-top:-6px}
 </style></body>
 </html>
