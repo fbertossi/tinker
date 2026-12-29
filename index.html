@@ -7,7 +7,7 @@
 <meta name="description" content="Relieves de gran formato, hechos a pedido. Mirá las obras, probá los colores y encargá la tuya.">
 <meta property="og:title" content="Tinker Estudio"><meta property="og:description" content="Relieves hechos a pedido. Elegí la obra y probá los colores."><meta property="og:type" content="website"><meta property="og:url" content="https://tinker.ar/"><meta property="og:image" content="https://tinker.ar/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://tinker.ar/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e9e2d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#223026" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf5ec">
 <link rel="icon" type="image/svg+xml" href="https://tinker.ar/icono.svg">
 <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Newsreader;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>
@@ -90,6 +90,26 @@ h3{font-size:16px;font-weight:500}
 
 
 
+
+<style>
+.amb{display:grid;gap:34px 24px;margin-top:clamp(28px,4vw,52px)}
+.amb figure{margin:0}
+.amb img{border-radius:3px;display:block;width:100%;height:clamp(300px,37vw,540px);object-fit:cover}
+.amb figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--soft)}
+.amb b{color:var(--ink);font-weight:500}
+.note{font-size:15px;color:var(--soft);margin-top:32px}
+@media(min-width:760px){.amb{grid-template-columns:repeat(12,1fr)}.amb figure:nth-child(1),.amb figure:nth-child(4){grid-column:span 7}.amb figure:nth-child(2),.amb figure:nth-child(3){grid-column:span 5}}
+</style>
+<section class="sec in">
+<h2>De cerca y en la pared</h2>
+<div class="amb">
+<figure><img src="f/meis.jpg" alt="Meis, relieve de bandas curvas simétricas, sobre un mueble de madera" loading="lazy" style="object-position:50% 20%"><figcaption><b>Meis.</b> 165 × 88 cm</figcaption></figure>
+<figure><img src="f/detalle.jpg" alt="Detalle de Hueso, con surcos profundos que se abren desde un eje" loading="lazy" style="object-position:50% 40%"><figcaption><b>Hueso, detalle.</b> La luz de costado marca cada corte</figcaption></figure>
+<figure><img src="f/arca.jpg" alt="Arca, relieve vertical con haces de líneas doradas sobre fondo azul" loading="lazy" style="object-position:50% 10%"><figcaption><b>Arca.</b> 175 × 87,5 cm</figcaption></figure>
+<figure><img src="f/fauno.jpg" alt="Fauno, relieve gris con marco amarillo" loading="lazy" style="object-position:50% 25%"><figcaption><b>Fauno.</b> 150 × 85 cm</figcaption></figure>
+</div>
+<p class="note">Las fotos son de obras reales. Los ambientes son ilustrativos.</p>
+</section>
 
 <style>
 .app{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -217,15 +237,6 @@ h3{font-size:16px;font-weight:500}
 @media(min-width:900px){.app .works{flex-wrap:initial}.stage{height:100vh;height:100dvh;max-height:860px}.panel{padding:56px clamp(28px,4vw,64px) 64px}}
 </style>
 
-<style>
-.crear{background:var(--wall)}
-.crear .in{display:grid;gap:32px}
-.crear .txt{display:grid;gap:16px;align-content:center;justify-items:start}
-.crear p{max-width:46ch}
-.crear figure{margin:0}.crear img{display:block;width:100%;height:auto;border-radius:3px}
-.crear figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
-@media(min-width:900px){.crear .in{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}}
-</style>
 <section class="in sec" id="room">
 <div class="roomhead"><h2>En tu pared</h2><button id="pick">↑　Subir foto</button></div>
 <input type="file" accept="image/*" id="upload" aria-label="Subir foto" hidden>
@@ -243,32 +254,7 @@ h3{font-size:16px;font-weight:500}
 
 
 
-<section class="crear sec" id="crear"><div class="in">
-<div class="txt"><h2>Creá tu propio cuadro</h2>
-<p>Elegí la medida, el carácter y los colores, o dibujá el relieve con el dedo. Lo ves en 3D y lo encargás desde ahí.</p>
-<a class="pill" href="https://tinker.ar/parametric/">Empezar a crear</a></div>
-<figure><img src="parametric/ambiente.jpg" width="1100" height="800" alt="Simulación de un cuadro de costillas plegadas, colgado sobre un banco de madera" loading="lazy"><figcaption>Simulación hecha con la herramienta.</figcaption></figure>
-</div></section>
 
-<style>
-.amb{display:grid;gap:34px 24px;margin-top:clamp(28px,4vw,52px)}
-.amb figure{margin:0}
-.amb img{border-radius:3px;display:block;width:100%;height:clamp(300px,37vw,540px);object-fit:cover}
-.amb figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--soft)}
-.amb b{color:var(--ink);font-weight:500}
-.note{font-size:15px;color:var(--soft);margin-top:32px}
-@media(min-width:760px){.amb{grid-template-columns:repeat(12,1fr)}.amb figure:nth-child(1),.amb figure:nth-child(4){grid-column:span 7}.amb figure:nth-child(2),.amb figure:nth-child(3){grid-column:span 5}}
-</style>
-<section class="sec in">
-<h2>De cerca y en la pared</h2>
-<div class="amb">
-<figure><img src="f/meis.jpg" alt="Meis, relieve de bandas curvas simétricas, sobre un mueble de madera" loading="lazy" style="object-position:50% 20%"><figcaption><b>Meis.</b> 165 × 88 cm</figcaption></figure>
-<figure><img src="f/detalle.jpg" alt="Detalle de Hueso, con surcos profundos que se abren desde un eje" loading="lazy" style="object-position:50% 40%"><figcaption><b>Hueso, detalle.</b> La luz de costado marca cada corte</figcaption></figure>
-<figure><img src="f/arca.jpg" alt="Arca, relieve vertical con haces de líneas doradas sobre fondo azul" loading="lazy" style="object-position:50% 10%"><figcaption><b>Arca.</b> 175 × 87,5 cm</figcaption></figure>
-<figure><img src="f/fauno.jpg" alt="Fauno, relieve gris con marco amarillo" loading="lazy" style="object-position:50% 25%"><figcaption><b>Fauno.</b> 150 × 85 cm</figcaption></figure>
-</div>
-<p class="note">Las fotos son de obras reales. Los ambientes son ilustrativos.</p>
-</section>
 
 <section class="arq" id="arquitectos">
 <figure><img src="f/hueso.jpg" alt="Hueso colgado en una pared clara, sobre un banco de madera" loading="lazy"><figcaption>Hueso, 112 × 81 cm. Ambiente ilustrativo</figcaption></figure>
@@ -277,6 +263,22 @@ h3{font-size:16px;font-weight:500}
 <dl><div><dt>Largo máximo</dt><dd>260 cm</dd></div><div><dt>Plazo habitual</dt><dd>30 días</dd></div><div><dt>Envío</dt><dd>OCA o Andreani</dd></div></dl>
 <a class="pill alt" href="https://wa.me/5493462412714?text=Hola%2C%20quiero%20consultar%20por%20una%20obra%20para%20un%20proyecto." target="_blank" rel="noopener">Consultar por un proyecto ↗</a></div>
 </section>
+
+<style>
+.crear{background:var(--wall)}
+.crear .in{display:grid;gap:32px}
+.crear .txt{display:grid;gap:16px;align-content:center;justify-items:start}
+.crear p{max-width:46ch}
+.crear figure{margin:0}.crear img{display:block;width:100%;height:auto;border-radius:3px}
+.crear figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+@media(min-width:900px){.crear .in{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}}
+</style>
+<section class="crear sec" id="crear"><div class="in">
+<div class="txt"><h2>Creá tu propio cuadro</h2>
+<p>Elegí la medida, el carácter y los colores, o dibujá el relieve con el dedo. Lo ves en 3D y lo encargás desde ahí.</p>
+<a class="pill" href="https://tinker.ar/parametric/">Empezar a crear</a></div>
+<figure><img src="parametric/ambiente.jpg" width="1100" height="800" alt="Simulación de un cuadro de costillas plegadas, colgado sobre un banco de madera" loading="lazy"><figcaption>Simulación hecha con la herramienta.</figcaption></figure>
+</div></section>
 
 <style>
 .enc .in{display:grid;gap:36px}
@@ -691,7 +693,9 @@ function ui(){updateContact();if(detail)syncCard(); $('piece').textContent=W[S.o
  $('sw').replaceChildren(...L.map(k=>{const[n,h,m]=T[k];const x=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(S[tab]===k),style:'background:'+(m===1?`linear-gradient(135deg,${h},#fff6 48%,${h} 62%),${h}`:h)});
   x.dataset.f='c'+k;x.onclick=()=>{S[tab]=k;go()};return x}));
  if(f)document.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true});
- $('sum').textContent=o.n+', '+o.m+'. '+parts().join('. ')+'.'+(S.giro?' Apaisada.':'')}
+ resumen();sinColor()}
+function sinColor(){if(gl)return;for(const b of document.querySelectorAll('#choices button,#combos button,#tabs button,#sw button'))b.disabled=true;if(detail)$('colorName').textContent='Color: para probarlos, abrí la página en Chrome o Safari'}
+function resumen(){const o=W[S.o],m=S.medida.trim();$('sum').textContent=o.n+', '+o.m+'. '+parts().join('. ')+'.'+(S.giro?' Apaisada.':'')+(m?' Medida que necesitás: '+m+'.':'')}
 function go(){ui();draw();const h=[S.o,S.fondo,W[S.o].z.lineas&&S.lineas,W[S.o].z.marco&&S.marco,S.pared,S.giro&&'girada'].filter(Boolean).join('-');mine='#'+h;
  try{localStorage.setItem('tinker-colores',JSON.stringify(S))}catch{}}
 let mine='';
@@ -705,6 +709,7 @@ $('turn').onclick=()=>{S.giro=S.giro?0:1;go()};
 $('medida').oninput=e=>{S.medida=e.target.value;updateContact();try{localStorage.setItem('tinker-colores',JSON.stringify(S))}catch{}};
 $('copy').onclick=async()=>say(await copy()?'Pedido copiado. Pegalo en el mensaje por WhatsApp.':'No se pudo copiar. Sacale una captura a esta pantalla y mandala por WhatsApp.');
 function updateContact(){
+ resumen();
  const url="https://wa.me/5493462412714?text="+encodeURIComponent(order());
  $('ig').href=$('roomContact').href=url;if(detail)$('ask').href=url
 }
@@ -874,5 +879,14 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 .marca{display:flex;align-items:baseline;gap:6px;line-height:1;white-space:nowrap}
 .marca strong{line-height:1}
 @media(max-width:365px){.marca{gap:0}}
+
+body:not(.detail) #room,body:not(.detail) .try{display:none}
+#choices button:disabled,#combos button:disabled,#tabs button:disabled,#sw button:disabled{opacity:.35;cursor:not-allowed}
+
+/* Cierre sin verde */
+.cta,.foot{background:#2b241e;color:#fff}.cta p{color:#e6ddd0}.cta .orn,.foot .in::before{display:none}
+.cta .pill:not(.alt){background:#fff;color:#171410}
+.foot{color:#dccfbe}.foot a,.foot .logo{color:#fff}.foot .in{border-top:1px solid #6b5f52;padding-top:26px}
+.enc li b{color:var(--ink)}
 </style></body>
 </html>
