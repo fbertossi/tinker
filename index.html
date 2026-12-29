@@ -63,7 +63,7 @@ h3{font-size:16px;font-weight:500}
 <div class="top0" id="obras">
 <svg class="orn" viewBox="0 0 640 520" fill="none" stroke-width="13" aria-hidden="true"><path class="a" d="M568.4 -21.6V168.4A70 70 0 0 0 638.4 238.4H698.4M568.4 -21.6M542.4 -21.6V168.4A96 96 0 0 0 638.4 264.4H698.4M542.4 -21.6M516.4 -21.6V168.4A122 122 0 0 0 638.4 290.4H698.4M516.4 -21.6M490.4 -21.6V168.4A148 148 0 0 0 638.4 316.4H698.4M490.4 -21.6M464.4 -21.6V168.4A174 174 0 0 0 638.4 342.4H698.4M464.4 -21.6M438.4 -21.6V168.4A200 200 0 0 0 638.4 368.4H698.4M438.4 -21.6M412.4 -21.6V168.4A226 226 0 0 0 638.4 394.4H698.4M412.4 -21.6M386.4 -21.6V168.4A252 252 0 0 0 638.4 420.4H698.4M386.4 -21.6M360.4 -21.6V168.4A278 278 0 0 0 638.4 446.4H698.4M360.4 -21.6"/><path class="b" d="M571.8 -18.2V171.8A70 70 0 0 0 641.8 241.8H701.8M571.8 -18.2M545.8 -18.2V171.8A96 96 0 0 0 641.8 267.8H701.8M545.8 -18.2M519.8 -18.2V171.8A122 122 0 0 0 641.8 293.8H701.8M519.8 -18.2M493.79999999999995 -18.2V171.8A148 148 0 0 0 641.8 319.8H701.8M493.79999999999995 -18.2M467.79999999999995 -18.2V171.8A174 174 0 0 0 641.8 345.8H701.8M467.79999999999995 -18.2M441.79999999999995 -18.2V171.8A200 200 0 0 0 641.8 371.8H701.8M441.79999999999995 -18.2M415.79999999999995 -18.2V171.8A226 226 0 0 0 641.8 397.8H701.8M415.79999999999995 -18.2M389.79999999999995 -18.2V171.8A252 252 0 0 0 641.8 423.8H701.8M389.79999999999995 -18.2M363.79999999999995 -18.2V171.8A278 278 0 0 0 641.8 449.8H701.8M363.79999999999995 -18.2"/><path class="c" d="M570 -20V170A70 70 0 0 0 640 240H700M570 -20M544 -20V170A96 96 0 0 0 640 266H700M544 -20M518 -20V170A122 122 0 0 0 640 292H700M518 -20M492 -20V170A148 148 0 0 0 640 318H700M492 -20M466 -20V170A174 174 0 0 0 640 344H700M466 -20M440 -20V170A200 200 0 0 0 640 370H700M440 -20M414 -20V170A226 226 0 0 0 640 396H700M414 -20M388 -20V170A252 252 0 0 0 640 422H700M388 -20M362 -20V170A278 278 0 0 0 640 448H700M362 -20"/></svg>
 
-<header class="head in"><a href="#obras" class="brand"><img alt="" width="36" height="36" src="icono.svg"><strong>Tinker</strong> Estudio</a>
+<header class="head in"><a href="#obras" class="brand"><img alt="" width="36" height="36" src="icono.svg"><span class="marca"><strong>Tinker</strong> Estudio</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menú ☰</button>
 <nav id="links"><a href="#coleccion">Obras</a><a href="#colores">Colores</a><a href="https://tinker.ar/parametric/">Laboratorio</a><a href="#arquitectos">Arquitectos</a><a href="#estudio">Estudio</a></nav>
 <a href="#encargos">Encargar ↗</a></header>
@@ -867,5 +867,12 @@ input[type=range]{accent-color:currentColor;width:min(50vw,300px)}
 
 /* Sala más alta */
 #scene{width:auto;height:auto;max-width:100%;max-height:min(88vh,900px)}
+
+/* Marca: las dos palabras sobre la misma línea, sin subrayado partido */
+.head .brand,.head .brand:hover{text-decoration:none}
+.head .brand{gap:9px}.head .brand img{margin:0}
+.marca{display:flex;align-items:baseline;gap:6px;line-height:1;white-space:nowrap}
+.marca strong{line-height:1}
+@media(max-width:365px){.marca{gap:0}}
 </style></body>
 </html>
